@@ -343,6 +343,8 @@ export async function initDb() {
     console.log('[db] No DATABASE_URL found, using local SQLite...');
     const dbPath = path.join(projectRoot, 'forum.sqlite');
     const db = await open({ filename: dbPath, driver: sqlite3.Database });
+    await db.exec('PRAGMA journal_mode = WAL;');
+    await db.exec('PRAGMA busy_timeout = 5000;');
     await applySchemaAndMigrations(db);
     dbInstance = db;
     console.log('[db] SQLite ready at', dbPath);

@@ -16,6 +16,13 @@ const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || 'https://forum-two-w
   .map(origin => origin.trim())
   .filter(Boolean);
 
+  console.log("Allowed origins:", allowedOrigins);
+
+app.use((req, res, next) => {
+  console.log("Origin:", req.headers.origin);
+  next();
+});
+
 const corsOptions = {
   origin: (origin, callback) => {
     // Allow non-browser requests (no Origin header).
